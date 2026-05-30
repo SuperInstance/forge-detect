@@ -119,10 +119,10 @@ impl FormatDetector {
         }
 
         // JSON: starts with { or [
-        if trimmed.starts_with('{') || trimmed.starts_with('[') {
-            if serde_json::from_str::<serde_json::Value>(trimmed).is_ok() {
-                return InputFormat::Json;
-            }
+        if (trimmed.starts_with('{') || trimmed.starts_with('['))
+            && serde_json::from_str::<serde_json::Value>(trimmed).is_ok()
+        {
+            return InputFormat::Json;
         }
 
         // SRT: pattern \d+\n\d{2}:\d{2}:\d{2},\d{3} -->
@@ -226,7 +226,7 @@ impl FormatDetector {
     }
 
     fn looks_like_srt(text: &str) -> bool {
-        let _re = regex_lite_no_std();
+        regex_lite_no_std();
         // Check for pattern: a number line followed by timestamp line
         for line in text.lines().take(10) {
             let line = line.trim();
